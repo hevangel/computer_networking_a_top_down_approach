@@ -2,6 +2,8 @@
 
 **Historical coverage:** 8th → 9th. This independent review extends the current curriculum with historical and still-useful concepts.
 
+![Mobile IP indirect routing](images/chapter-19.svg)
+
 ## Stable identity and changing location
 
 Classic Mobile IPv4 separates a stable home address from a care-of address indicating current attachment. A mobile node registers its care-of address with a home agent, which intercepts traffic to the home address and tunnels it toward the mobile node. Some designs use a foreign agent; a co-located care-of address is another option.

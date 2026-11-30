@@ -21,7 +21,7 @@ Freshness is the period during which a stored response can be reused without rev
 ```python
 def expected_latency(hit, local, origin):
     return hit*local+(1-hit)*origin
-assert expected_latency(.8,10,150) == 38.0
+assert abs(expected_latency(.8,10,150)-38.0) < 1e-9
 print(expected_latency(.8,10,150))
 ```
 
@@ -31,6 +31,6 @@ Why is no-cache different from no-store? **Answer:** revalidation versus storage
 
 ## Edition history: why it was removed, and what replaced it
 
-Dedicated coverage was retired in the ninth edition. The authors cite keeping the text modern and bounded in size, not a specific claim that caches are obsolete. CDN edge caches, browser caches, reverse proxies and modern HTTP cache controls continue the same design; they do not replace caching itself. HTTP/2 and HTTP/3 change transport efficiency, not the need for caches. See [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111).
+The authors’ retirement index lists web caching for the eighth-to-ninth transition, but Pearson’s ninth-edition contents still lists section 2.2.5, Web Caching. Treat this as a conflicting record or a reduction in coverage, not proof that all caching coverage disappeared. The authors cite keeping the text modern and bounded in size, not a specific claim that caches are obsolete. CDN edge caches, browser caches, reverse proxies and modern HTTP cache controls continue the same design; they do not replace caching itself. HTTP/2 and HTTP/3 change transport efficiency, not the need for caches. See [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111).
 
 **Edition evidence:** [Authors' retired material list](https://gaia.cs.umass.edu/kurose_ross/retired.php). The stated general editorial motivation is to keep the book current and manageable. Technology comparisons above are independent engineering context, not claims about the authors' private motivations.

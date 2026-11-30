@@ -2,6 +2,8 @@
 
 **Historical coverage:** 8th → 9th. This independent review extends the current curriculum with historical and still-useful concepts.
 
+![LTE user-plane path](images/chapter-18.svg)
+
 ## LTE architecture
 
 LTE uses an eNodeB radio access node and an Evolved Packet Core (EPC). The MME handles control-plane mobility and signaling; the serving gateway (S-GW) forwards/anchors traffic in relevant mobility cases; the packet data network gateway (P-GW) connects to external packet networks and supports policy enforcement. HSS holds subscriber information. Bearers associate connectivity with QoS context.

@@ -20,8 +20,6 @@ Plain FTP sends credentials and data without inherent encryption. Active FTP is 
 # Local demonstration of separate command/data channels.
 # This is not an FTP server or client.
 from socket import socketpair
-with socketpair()[0] as control_tx:
-    pass
 a,b=socketpair()
 c,d=socketpair()
 with a,b,c,d:

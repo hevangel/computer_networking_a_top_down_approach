@@ -39,7 +39,7 @@ footer{font-size:.85rem;color:var(--muted);margin-top:20px}#menu{display:none;fo
 </head>
 <body>
 <a href="#content" class="skip">Skip to study notes</a>
-<header><div><h1>Computer Networking</h1><p>Top-down study companion · Ninth-edition topic alignment</p></div><button id="menu" type="button" aria-controls="sidebar" aria-expanded="true">Contents</button><a href="https://github.com/hevangel/computer_networking_a_top_down_approach">View source</a></header>
+<header><div><h1>Computer Networking</h1><p>Top-down study companion · Ninth-edition topics + historical bonus chapters</p></div><button id="menu" type="button" aria-controls="sidebar" aria-expanded="true">Contents</button><a href="https://github.com/hevangel/computer_networking_a_top_down_approach">View source</a></header>
 <div class="layout">
 <aside id="sidebar">
 <label for="query">Search all chapters</label><input id="query" type="search" placeholder="e.g. congestion, DNS, TLS" autocomplete="off">
@@ -54,7 +54,7 @@ footer{font-size:.85rem;color:var(--muted);margin-top:20px}#menu{display:none;fo
 </main></div>
 <script>
 window.addEventListener('DOMContentLoaded',()=>{
-const chapters=[{"id":1,"title":"Internet fundamentals","file":"chapter-01.md"},{"id":2,"title":"Applications and network services","file":"chapter-02.md"},{"id":3,"title":"Transport: reliability and rate control","file":"chapter-03.md"},{"id":4,"title":"IP forwarding and programmable data planes","file":"chapter-04.md"},{"id":5,"title":"Routing and network control","file":"chapter-05.md"},{"id":6,"title":"Local networks and link protocols","file":"chapter-06.md"},{"id":7,"title":"Wireless access and mobile systems","file":"chapter-07.md"},{"id":8,"title":"Network security and trust","file":"chapter-08.md"}];
+const chapters=[{"id":1,"title":"Internet fundamentals","file":"chapter-01.md"},{"id":2,"title":"Applications and network services","file":"chapter-02.md"},{"id":3,"title":"Transport: reliability and rate control","file":"chapter-03.md"},{"id":4,"title":"IP forwarding and programmable data planes","file":"chapter-04.md"},{"id":5,"title":"Routing and network control","file":"chapter-05.md"},{"id":6,"title":"Local networks and link protocols","file":"chapter-06.md"},{"id":7,"title":"Wireless access and mobile systems","file":"chapter-07.md"},{"id":8,"title":"Network security and trust","file":"chapter-08.md"},{"id":9,"title":"Web caches and proxy networks","file":"chapter-9.md","bonus":true},{"id":10,"title":"Peer-to-peer distribution and distributed hash tables","file":"chapter-10.md","bonus":true},{"id":11,"title":"FTP and the evolution of file transfer","file":"chapter-11.md","bonus":true},{"id":12,"title":"ATM, virtual circuits and explicit rate feedback","file":"chapter-12.md","bonus":true},{"id":13,"title":"IP multicast and broadcast","file":"chapter-13.md","bonus":true},{"id":14,"title":"PPP and point-to-point access","file":"chapter-14.md","bonus":true},{"id":15,"title":"Real-time multimedia, compression and signaling","file":"chapter-15.md","bonus":true},{"id":16,"title":"Quality of service, IntServ, DiffServ and RSVP","file":"chapter-16.md","bonus":true},{"id":17,"title":"2G and 3G cellular networks and CDMA","file":"chapter-17.md","bonus":true},{"id":18,"title":"4G LTE and the evolved packet core","file":"chapter-18.md","bonus":true},{"id":19,"title":"Mobile IP and network-layer mobility","file":"chapter-19.md","bonus":true},{"id":20,"title":"Java network programming","file":"chapter-20.md","bonus":true},{"id":21,"title":"Network management: the former standalone chapter","file":"chapter-21.md","bonus":true}];
 const el=id=>document.getElementById(id);
 const nav=el('chapters'),sections=el('sections'),notes=el('notes'),query=el('query'),results=el('results');
 const cache=new Map();
@@ -64,7 +64,7 @@ const route=(id,anchor='')=>'#chapter-'+id+(anchor?'/'+anchor:'');
 function parseRoute(){const m=location.hash.match(/^#chapter-(\d+)(?:\/([a-z0-9-]+))?$/);return m?{id:Number(m[1]),anchor:m[2]}:{id:1};}
 function link(text,href){const a=document.createElement('a');a.textContent=text;a.href=href;return a}
 async function load(c){if(!cache.has(c.id)){cache.set(c.id,fetch(c.file).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).catch(e=>{cache.delete(c.id);throw e}))}return cache.get(c.id)}
-for(const c of chapters)nav.append(link(c.id+'. '+c.title,route(c.id)));
+for(const c of chapters){if(c.id===9){const heading=document.createElement('h2');heading.textContent='Bonus · historical topics';nav.append(heading)}nav.append(link(c.id+'. '+c.title,route(c.id)))}
 function sectionId(text,seen){const base=slug(text);let id=base,n=1;while(seen.has(id))id=base+'-'+(++n);seen.add(id);return id;}
 async function render(){
  const ticket=++generation,{id,anchor}=parseRoute(),c=chapters.find(x=>x.id===id)||chapters[0];

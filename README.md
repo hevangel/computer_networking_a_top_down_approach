@@ -16,6 +16,24 @@ Original undergraduate computer networking revision material, organized in a top
 - [7. Wireless access and mobile systems](chapter-07.md)
 - [8. Network security and trust](chapter-08.md)
 
+## Bonus chapters: retired and consolidated material
+
+The [authors’ official retired-material index](https://gaia.cs.umass.edu/kurose_ross/retired.php) identifies transitions from the fourth through eighth editions. Bonus chapters group related subjects and distinguish editorial retirement from genuine technical replacement. A topic may remain useful or appear in reduced form in the ninth edition.
+
+- [9. Web caches and proxy networks](chapter-9.md)
+- [10. Peer-to-peer distribution and distributed hash tables](chapter-10.md)
+- [11. FTP and the evolution of file transfer](chapter-11.md)
+- [12. ATM, virtual circuits and explicit rate feedback](chapter-12.md)
+- [13. IP multicast and broadcast](chapter-13.md)
+- [14. PPP and point-to-point access](chapter-14.md)
+- [15. Real-time multimedia, compression and signaling](chapter-15.md)
+- [16. Quality of service, IntServ, DiffServ and RSVP](chapter-16.md)
+- [17. 2G and 3G cellular networks and CDMA](chapter-17.md)
+- [18. 4G LTE and the evolved packet core](chapter-18.md)
+- [19. Mobile IP and network-layer mobility](chapter-19.md)
+- [20. Java network programming](chapter-20.md)
+- [21. Network management: the former standalone chapter](chapter-21.md)
+
 ## How to study
 
 1. Read the concept and **Why**, **When**, and **Trade-off / alternative** paragraphs.
@@ -24,7 +42,7 @@ Original undergraduate computer networking revision material, organized in a top
 4. Answer the original exam questions before looking at the answers.
 5. Consult the assigned textbook, lectures, and relevant RFCs for finer protocol details and course-specific requirements.
 
-Examples are educational, intentionally simplified and generally use Python's standard library. Code with assertions is intended to be executable; examples are not production protocol implementations. Only capture traffic or test systems you own or are authorized to inspect.
+Examples are educational, intentionally simplified and generally use Python's standard library; the historical Java chapter uses Java 11+. Code with assertions is intended to be executable; examples are not production protocol implementations. Only capture traffic or test systems you own or are authorized to inspect.
 
 ## Reader and local setup
 
@@ -44,7 +62,7 @@ To publish: repository **Settings → Pages → Build and deployment → Deploy 
 
 - [Authors' companion site](https://gaia.cs.umass.edu/kurose_ross/index.php)
 - [Ninth-edition changes](https://www-net.cs.umass.edu/kurose_ross/ninth.php)
-- [Publisher's ninth-edition listing and contents](https://www.informit.com/store/computer-networking-a-top-down-approach-book-9780135429334)
+- [Publisher's ninth-edition listing and contents](https://www.pearson.com/en-us/subject-catalog/p/computer-networking-a-top-down-approach/P200000013385?view=educator)
 - [RFC Editor](https://www.rfc-editor.org/) — protocol specifications linked in each chapter.
 
 No textbook prose, figures, slides, end-of-chapter exercises, or solutions are reproduced. The broad topic order and section-number references are navigation aids. The existing MIT license applies to original repository material, not to the referenced textbook or third-party standards and libraries. The notes have not been independently reviewed by the authors.

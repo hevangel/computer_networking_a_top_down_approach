@@ -2,6 +2,8 @@
 
 **Historical coverage:** 4th → 5th (ATM/MPLS treatment); 6th → 7th (ATM ABR). This independent review extends the current curriculum with historical and still-useful concepts.
 
+![ATM cell format](images/chapter-12.svg)
+
 ## Fixed-size cells
 
 Asynchronous Transfer Mode uses 53-byte cells: 5 bytes of header and 48 of payload. Virtual-path and virtual-channel identifiers select forwarding state. Adaptation layers segment variable-length messages and reassemble them.
